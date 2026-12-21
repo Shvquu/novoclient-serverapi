@@ -1,0 +1,5 @@
+name: NovoClientAPI
+version: '${version}'
+main: gg.novoclient.serverapi.bungee.NovoClientBungee
+description: Lets plugins set the Discord status of NovoClient players and turn client modules on or off.
+author: NovoClient

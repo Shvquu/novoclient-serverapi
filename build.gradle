@@ -1,0 +1,39 @@
+subprojects {
+	apply plugin: 'java-library'
+
+	repositories {
+		mavenCentral()
+		maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+	}
+
+	java {
+		toolchain.languageVersion = JavaLanguageVersion.of(21)
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+		options.release = 21
+		options.compilerArgs << '-Xlint:deprecation'
+	}
+
+	dependencies {
+		compileOnly "com.google.code.gson:gson:${gson_version}"
+	}
+
+	// Every platform jar carries the shared api classes, so plugins only need the one jar on their server.
+	if (name != 'api') {
+		dependencies {
+			compileOnly project(':api')
+		}
+		tasks.named('jar') {
+			from(project(':api').sourceSets.main.output)
+			archiveBaseName = "novoclient-api-${project.name}"
+		}
+		tasks.named('processResources') {
+			inputs.property 'version', project.version
+			filesMatching(['plugin.yml', 'bungee.yml']) {
+				expand 'version': project.version
+			}
+		}
+	}
+}

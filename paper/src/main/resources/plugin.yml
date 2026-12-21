@@ -1,0 +1,7 @@
+name: NovoClientAPI
+version: '${version}'
+main: gg.novoclient.serverapi.paper.NovoClientPaper
+api-version: '1.21'
+folia-supported: true
+description: Lets plugins set the Discord status of NovoClient players and turn client modules on or off.
+website: https://novoclient.gg

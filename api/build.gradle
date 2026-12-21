@@ -1,0 +1,34 @@
+apply plugin: 'maven-publish'
+
+dependencies {
+	testImplementation "com.google.code.gson:gson:${gson_version}"
+	testImplementation platform("org.junit:junit-bom:${junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+	withSourcesJar()
+	withJavadocJar()
+}
+
+tasks.named('jar') {
+	archiveBaseName = 'novoclient-api'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+publishing {
+	publications {
+		maven(MavenPublication) {
+			artifactId = 'novoclient-api'
+			from components.java
+		}
+	}
+}
+
+tasks.named("javadoc") {
+	options.addStringOption("Xdoclint:none", "-quiet")
+}

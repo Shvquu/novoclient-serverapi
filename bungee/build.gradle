@@ -1,0 +1,3 @@
+dependencies {
+	compileOnly "net.md-5:bungeecord-api:${bungeecord_api_version}"
+}
