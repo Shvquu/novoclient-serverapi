@@ -49,7 +49,7 @@ in `api`, where it can be tested without a server.
 
 ## Pull requests
 
-1. Fork, then branch from `main` (`fix/...`, `feature/...`, `docs/...`).
+1. Fork, then branch from `master` (`fix/...`, `feature/...`, `docs/...`).
 2. Keep the pull request small and about one thing. Open an issue first for large or breaking changes.
 3. Fill in the pull request template: what and why, platforms, how you tested it.
 4. The **Build** workflow must pass (`./gradlew build`).
@@ -63,7 +63,7 @@ in `api`, where it can be tested without a server.
 Releases go to Maven Central as `gg.novoclient:novoclient-api` and the plugin jars are attached to the GitHub
 release, both by `.github/workflows/publish.yml`.
 
-1. Make sure `main` is green.
+1. Make sure `master` is green.
 2. Create a GitHub release with a tag like `v1.2.0` (semantic versioning). Publishing the release starts the
    workflow; the version comes from the tag.
 
