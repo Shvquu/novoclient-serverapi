@@ -1,15 +1,12 @@
-apply plugin: 'maven-publish'
+plugins {
+	id 'com.vanniktech.maven.publish' version '0.37.0'
+}
 
 dependencies {
 	testImplementation "com.google.code.gson:gson:${gson_version}"
 	testImplementation platform("org.junit:junit-bom:${junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-java {
-	withSourcesJar()
-	withJavadocJar()
 }
 
 tasks.named('jar') {
@@ -20,15 +17,40 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
-publishing {
-	publications {
-		maven(MavenPublication) {
-			artifactId = 'novoclient-api'
-			from components.java
-		}
-	}
+tasks.named('javadoc') {
+	options.addStringOption('Xdoclint:none', '-quiet')
 }
 
-tasks.named("javadoc") {
-	options.addStringOption("Xdoclint:none", "-quiet")
+// Maven Central (Central Portal). Credentials and the signing key come from the publish workflow, see CONTRIBUTING.md.
+mavenPublishing {
+	publishToMavenCentral(true)
+	if (project.hasProperty('signingInMemoryKey')) {
+		signAllPublications()
+	}
+	coordinates(project.group.toString(), 'novoclient-api', project.version.toString())
+	pom {
+		name = 'NovoClient Server API'
+		description = 'Lets Paper, Folia, Velocity and BungeeCord plugins set the Discord status of NovoClient players and turn client modules on or off.'
+		url = project.property('repo_url')
+		inceptionYear = '2026'
+		licenses {
+			license {
+				name = 'MIT License'
+				url = 'https://opensource.org/licenses/MIT'
+				distribution = 'repo'
+			}
+		}
+		developers {
+			developer {
+				id = 'novoclient'
+				name = 'NovoClient'
+				url = 'https://novoclient.gg'
+			}
+		}
+		scm {
+			url = project.property('repo_url')
+			connection = "scm:git:${project.property('repo_url')}.git"
+			developerConnection = "scm:git:${project.property('repo_url')}.git"
+		}
+	}
 }

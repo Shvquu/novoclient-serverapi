@@ -6,7 +6,6 @@ import com.velocitypowered.api.event.connection.DisconnectEvent;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
-import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
@@ -16,8 +15,7 @@ import gg.novoclient.serverapi.internal.Protocol;
 import java.util.UUID;
 import java.util.logging.Logger;
 
-@Plugin(id = "novoclient-api", name = "NovoClientAPI", version = "1.0.0", url = "https://novoclient.gg",
-		description = "Lets plugins set the Discord status of NovoClient players and turn client modules on or off.")
+/** Loaded through velocity-plugin.json, which carries the build version. */
 public final class NovoClientVelocity {
 	private static final MinecraftChannelIdentifier CHANNEL = MinecraftChannelIdentifier.from(Protocol.CHANNEL);
 

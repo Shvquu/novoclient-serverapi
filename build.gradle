@@ -31,7 +31,7 @@ subprojects {
 		}
 		tasks.named('processResources') {
 			inputs.property 'version', project.version
-			filesMatching(['plugin.yml', 'bungee.yml']) {
+			filesMatching(['plugin.yml', 'bungee.yml', 'velocity-plugin.json']) {
 				expand 'version': project.version
 			}
 		}

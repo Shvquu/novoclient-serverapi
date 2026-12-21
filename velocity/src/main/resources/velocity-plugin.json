@@ -1,0 +1,1 @@
+{"id":"novoclient-api","name":"NovoClientAPI","version":"${version}","description":"Lets plugins set the Discord status of NovoClient players and turn client modules on or off.","url":"https://novoclient.gg","authors":["NovoClient"],"dependencies":[],"main":"gg.novoclient.serverapi.velocity.NovoClientVelocity"}

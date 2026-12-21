@@ -26,7 +26,8 @@ Java 21.
 ./gradlew build
 ```
 
-`./gradlew :api:publishToMavenLocal` publishes `gg.novoclient:novoclient-api:<version>` for other plugins.
+Releases are published to Maven Central and the plugin jars are attached to each GitHub release
+(see [CONTRIBUTING.md](CONTRIBUTING.md#releases-maintainers)).
 
 ## Install
 
@@ -35,14 +36,38 @@ both (see "Proxies" in the protocol docs).
 
 ## Use it from your plugin
 
-Depend on the API at compile time only:
+Depend on the API at compile time only. It is on Maven Central, so no extra repository is needed.
 
-```groovy
-repositories { mavenLocal() }
-dependencies { compileOnly 'gg.novoclient:novoclient-api:1.0.0' }
+Gradle (Kotlin DSL):
+
+```kotlin
+dependencies {
+    compileOnly("gg.novoclient:novoclient-api:1.0.0")
+}
 ```
 
-and declare the dependency so your plugin loads after it:
+Gradle (Groovy):
+
+```groovy
+dependencies {
+    compileOnly 'gg.novoclient:novoclient-api:1.0.0'
+}
+```
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>gg.novoclient</groupId>
+    <artifactId>novoclient-api</artifactId>
+    <version>1.0.0</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+Do not shade it: the NovoClientAPI plugin on the server provides the classes.
+
+Declare the dependency so your plugin loads after it:
 
 - Paper/Folia `plugin.yml`: `depend: [NovoClientAPI]`
 - BungeeCord `bungee.yml`: `depends: [NovoClientAPI]`
@@ -123,3 +148,7 @@ and `novoPlayers()` tell you who has completed the handshake.
 - `api`: public API (`gg.novoclient.serverapi`) and the platform-independent core (`...serverapi.internal`), with
   unit tests.
 - `paper`, `velocity`, `bungee`: thin platform plugins; each jar contains the `api` classes.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed, see [LICENSE](LICENSE).
