@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle:
+        patterns: ['*']
+    ignore:
+      # The server APIs are compile targets that decide which server versions the plugins support:
+      # raise them by hand, together with the minimum versions in README.md.
+      - dependency-name: io.papermc.paper:paper-api
+      - dependency-name: com.velocitypowered:velocity-api
+      - dependency-name: net.md-5:bungeecord-api
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
